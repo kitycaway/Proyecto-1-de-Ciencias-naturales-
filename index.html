@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciencias Naturales y Tecnología II – Página Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --card: #1c2330;
+    --accent: #00e5a0;
+    --accent2: #00aaff;
+    --accent3: #ff6b6b;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,160,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,170,255,0.08) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.3);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 900px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    position: relative;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--accent); background: rgba(0,229,160,0.08); }
+
+  /* SECTIONS */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .section-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.2;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-info .objetivo {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+    max-width: 700px;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* CONTENT CARD */
+  .content-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+  .content-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+  .content-block p {
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  /* VIDEO LIST */
+  .video-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .video-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .video-num {
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.2);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .video-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+  .video-list a:hover { color: var(--accent); }
+
+  /* TOPICS GRID */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .topic-icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .topic-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .topic-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--accent); }
+
+  /* COPY NOTE */
+  .copy-note {
+    background: rgba(0,170,255,0.08);
+    border: 1px solid rgba(0,170,255,0.2);
+    color: var(--accent2);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .section-header { flex-direction: column; gap: 8px; }
+    .section-number { font-size: 2.5rem; opacity: 0.15; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Proyecto Web · Semana 2 · Abril 2026</div>
+  <h1>Ciencias Naturales<br>y <span>Tecnología II</span></h1>
+  <p>Energía, movimiento, calor y termodinámica — todo lo que necesitas saber organizado en un solo lugar.</p>
+  <div class="hero-meta">
+    <span>⚡ 5 Propósitos Formativos</span>
+    <span>🎬 35+ Videos de apoyo</span>
+    <span>📚 Contenido completo</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#p1">1. Energía</a>
+  <a href="#p2">2. Fuerza y Movimiento</a>
+  <a href="#p3">3. Calor y Temperatura</a>
+  <a href="#p4">4. Transferencia de Calor</a>
+  <a href="#p5">5. Termodinámica</a>
+</nav>
+
+<!-- ==================== PROPÓSITO 1 ==================== -->
+<section class="section" id="p1">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-info">
+      <h2>La Energía y sus Transformaciones</h2>
+      <div class="objetivo">Comprende, a partir del análisis de fenómenos naturales cotidianos, que la energía puede transformarse y transferirse sin destruirse.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">⚡</div>
+      <h4>¿Qué es la Energía?</h4>
+      <p>La energía es la capacidad de un cuerpo para realizar trabajo. Se presenta en múltiples formas: cinética, potencial, térmica, química, eléctrica, nuclear y radiante.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌱</div>
+      <h4>Energías Renovables</h4>
+      <p>Provienen de fuentes naturales inagotables como el sol, el viento, el agua y la biomasa. Son clave para un futuro sostenible y no generan emisiones contaminantes.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🛢️</div>
+      <h4>Energías No Renovables</h4>
+      <p>Se obtienen de recursos naturales finitos como el petróleo, el gas natural y el carbón. Su uso produce emisiones de CO₂ que contribuyen al cambio climático.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔄</div>
+      <h4>Transformación de la Energía</h4>
+      <p>La energía cambia de una forma a otra constantemente. Por ejemplo, la energía química de un foco se convierte en energía luminosa y térmica al encenderse.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">⚖️</div>
+      <h4>Conservación de la Energía</h4>
+      <p>La Ley de Conservación de la Energía establece que la energía total de un sistema aislado permanece constante — no se crea ni se destruye, solo se transforma.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📏</div>
+      <h4>Medidas de Energía</h4>
+      <p>La energía se mide en Joules (J) en el Sistema Internacional. Otras unidades incluyen calorías (cal), kilovatios-hora (kWh) y electronvoltios (eV).</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Videos de Apoyo — Propósito 1</h3>
+    <p>Consulta los siguientes recursos para reforzar tu aprendizaje sobre la energía:</p>
+    <ul class="video-list">
+      <li><span class="video-num">1.1</span><a href="https://www.youtube.com/watch?v=NAPAMIpGB-s&t=35s" target="_blank">¿Qué es la energía? – Tipos de energía – Energías renovables y no renovables</a></li>
+      <li><span class="video-num">1.2</span><a href="https://www.youtube.com/watch?v=b2khuHTzkeU&t=217s" target="_blank">La Energía y sus Transformaciones 🌀 Renovables vs No Renovables</a></li>
+      <li><span class="video-num">1.3</span><a href="https://www.youtube.com/watch?v=khTgRuS2yeM" target="_blank">Principio de Conservación de la Energía</a></li>
+      <li><span class="video-num">1.4</span><a href="https://www.youtube.com/watch?v=o8ReM0JgLRI" target="_blank">Magnitudes Fundamentales – Física</a></li>
+      <li><span class="video-num">1.5</span><a href="https://www.youtube.com/watch?v=gaYnhERIgpw" target="_blank">CNEyT II. Definición de Energía</a></li>
+      <li><span class="video-num">1.6</span><a href="https://www.youtube.com/watch?v=ETPPqhSdJYU" target="_blank">CNEyT II. La Ley de la Conservación de la Energía</a></li>
+      <li><span class="video-num">1.7</span><a href="https://www.youtube.com/watch?v=AhXB_YgJcIw" target="_blank">CNEyT II. Medidas de Energía</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ==================== PROPÓSITO 2 ==================== -->
+<section class="section" id="p2">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-info">
+      <h2>Fuerza, Movimiento y Energía Mecánica</h2>
+      <div class="objetivo">Analiza el cambio de posición de un cuerpo al interactuar con otro, para comprender los conceptos de fuerza, movimiento y su relación con la energía mecánica.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">💪</div>
+      <h4>Concepto de Fuerza</h4>
+      <p>La fuerza es una interacción que puede cambiar el estado de movimiento o la forma de un objeto. Se mide en Newtons (N) y puede ser de contacto o a distancia.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🏃</div>
+      <h4>Posición y Movimiento</h4>
+      <p>La posición describe dónde está un objeto respecto a un punto de referencia. El movimiento ocurre cuando esa posición cambia con el tiempo.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🚀</div>
+      <h4>Velocidad</h4>
+      <p>La velocidad indica qué tan rápido cambia la posición de un objeto. Se calcula dividiendo la distancia recorrida entre el tiempo empleado (v = d/t).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔵</div>
+      <h4>Energía Cinética</h4>
+      <p>Es la energía que posee un objeto debido a su movimiento. Depende de su masa y velocidad: Ec = ½ mv². A mayor velocidad, mayor energía cinética.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📐</div>
+      <h4>Sistemas de Referencia</h4>
+      <p>Un sistema de referencia es el punto desde el cual se observa y describe el movimiento. Puede ser inercial (sin aceleración) o no inercial (con aceleración).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🚗</div>
+      <h4>Velocidad como Factor de Riesgo</h4>
+      <p>En la conducción, la velocidad excesiva aumenta exponencialmente la distancia de frenado y la energía de impacto, incrementando el riesgo de accidentes graves.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Videos de Apoyo — Propósito 2</h3>
+    <p>Explora estos recursos para entender la relación entre fuerza, movimiento y energía mecánica:</p>
+    <ul class="video-list">
+      <li><span class="video-num">2.1</span><a href="https://www.youtube.com/watch?v=bv89Bs187aU" target="_blank">Fuerza y Movimiento</a></li>
+      <li><span class="video-num">2.2</span><a href="https://www.youtube.com/watch?v=h3Hvb3Xadq8" target="_blank">CNEyT II. Concepto de Fuerza</a></li>
+      <li><span class="video-num">2.3</span><a href="https://www.youtube.com/watch?v=62zygT_0QA4" target="_blank">CNEyT II. Conceptos de Posición, Movimiento y Velocidad</a></li>
+      <li><span class="video-num">2.4</span><a href="https://www.youtube.com/watch?v=MgfyjHAvJWg" target="_blank">CNEyT II. La Energía Mecánica y Cinética</a></li>
+      <li><span class="video-num">2.5</span><a href="https://www.youtube.com/watch?v=BE6TxBjwYj4" target="_blank">Física, La Cinemática: trayectorias y sistemas de referencia</a></li>
+      <li><span class="video-num">2.6</span><a href="https://www.youtube.com/watch?v=ojJdAzwdJVQ" target="_blank">Física – Movimiento Relativo y Sistemas de Referencia</a></li>
+      <li><span class="video-num">2.7</span><a href="https://www.youtube.com/watch?v=RCtpSqn9p64" target="_blank">La velocidad como factor de riesgo en la conducción</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ==================== PROPÓSITO 3 ==================== -->
+<section class="section" id="p3">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-info">
+      <h2>Calor y Temperatura</h2>
+      <div class="objetivo">Analiza el intercambio de calor entre cuerpos y con el entorno, para comprender su concepto, el de temperatura y su diferencia.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🌡️</div>
+      <h4>Diferencia entre Calor y Temperatura</h4>
+      <p>El calor es energía en transferencia entre cuerpos con diferente temperatura. La temperatura mide el promedio de energía cinética de las partículas de un cuerpo.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔥</div>
+      <h4>Transferencia de Calor</h4>
+      <p>El calor fluye espontáneamente del cuerpo más caliente al más frío hasta que ambos alcanzan la misma temperatura (equilibrio térmico).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">⚖️</div>
+      <h4>Equilibrio Térmico</h4>
+      <p>Dos cuerpos están en equilibrio térmico cuando tienen la misma temperatura y no hay transferencia neta de calor entre ellos.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📊</div>
+      <h4>Escalas Termométricas</h4>
+      <p>Las principales escalas son Celsius (°C), Fahrenheit (°F) y Kelvin (K). El Kelvin es la escala del SI y comienza en el cero absoluto (-273.15 °C).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌍</div>
+      <h4>Calor y Cambio Climático</h4>
+      <p>El plástico y otros contaminantes afectan la transferencia de calor en el planeta, contribuyendo al efecto invernadero y al cambio climático global.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🧪</div>
+      <h4>Instrumentos de Medición</h4>
+      <p>El termómetro mide temperatura. El calorímetro mide el calor intercambiado en reacciones o procesos físicos, siendo clave en experimentos de laboratorio.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Videos de Apoyo — Propósito 3</h3>
+    <p>Recursos para comprender la diferencia entre calor y temperatura y sus aplicaciones:</p>
+    <ul class="video-list">
+      <li><span class="video-num">3.1</span><a href="https://www.youtube.com/watch?v=YxSkljBNvoI" target="_blank">Calor y Temperatura: diferencias, transferencia, cómo se miden</a></li>
+      <li><span class="video-num">3.2</span><a href="https://www.youtube.com/watch?v=On0qZBpYTgk" target="_blank">La Transferencia del Calor</a></li>
+      <li><span class="video-num">3.3</span><a href="https://www.youtube.com/watch?v=uKL5dhWxlZs" target="_blank">El calor y el equilibrio térmico – Experimento</a></li>
+      <li><span class="video-num">3.4</span><a href="https://www.youtube.com/watch?v=sJLJGeTEhJs" target="_blank">Cómo afecta el plástico el cambio climático</a></li>
+      <li><span class="video-num">3.5</span><a href="https://www.youtube.com/watch?v=E2iEWYGShEU" target="_blank">CNEyT II. Calor y Temperatura</a></li>
+      <li><span class="video-num">3.6</span><a href="https://www.youtube.com/watch?v=kEUhxL485zg" target="_blank">CNEyT II. Escalas Termométricas y Equilibrio Térmico</a></li>
+      <li><span class="video-num">3.7</span><a href="https://www.youtube.com/watch?v=DdIhKXMs1t0" target="_blank">CNEyT II. Conducción y Convección</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ==================== PROPÓSITO 4 ==================== -->
+<section class="section" id="p4">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-info">
+      <h2>Propagación del Calor y Estructura de la Materia</h2>
+      <div class="objetivo">Analiza la interacción entre la energía y la estructura de la materia para comprender las formas de propagación de calor.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🔗</div>
+      <h4>Conducción</h4>
+      <p>Transferencia de calor a través del contacto directo entre partículas de un material sólido. Los metales son buenos conductores; la madera y el plástico son aislantes.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌊</div>
+      <h4>Convección</h4>
+      <p>Se da en líquidos y gases cuando las partículas más calientes (y menos densas) ascienden y las frías descienden, formando corrientes de convección.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">☀️</div>
+      <h4>Radiación</h4>
+      <p>El calor se transfiere mediante ondas electromagnéticas sin necesitar materia. El calor del Sol llega a la Tierra por radiación a través del vacío del espacio.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🧊</div>
+      <h4>Calor Específico</h4>
+      <p>Es la cantidad de calor necesaria para elevar 1°C la temperatura de 1 gramo de una sustancia. El agua tiene un calor específico muy alto (4.18 J/g·°C).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔬</div>
+      <h4>Calorimetría</h4>
+      <p>Estudia la cantidad de calor cedido o ganado en reacciones físicas o químicas. El principio: calor cedido por el cuerpo caliente = calor ganado por el frío.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📐</div>
+      <h4>Conductividad Térmica</h4>
+      <p>Propiedad que indica qué tan bien conduce el calor un material. Alta en metales como el cobre y aluminio; baja en materiales aislantes como la lana de vidrio.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Videos de Apoyo — Propósito 4</h3>
+    <p>Recursos sobre conducción, convección, radiación y calorimetría:</p>
+    <ul class="video-list">
+      <li><span class="video-num">4.1</span><a href="https://www.youtube.com/watch?v=DQEiMBryObs" target="_blank">Procesos de Transferencia de Calor – Conducción, Convección y Radiación</a></li>
+      <li><span class="video-num">4.2</span><a href="https://www.youtube.com/watch?v=XbT_xwSS3GA" target="_blank">CNEyT II. Transferencia de Calor por Radiación y conductividad</a></li>
+      <li><span class="video-num">4.3</span><a href="https://www.youtube.com/watch?v=_BfPj_ZHHT4" target="_blank">Escalas Termométricas</a></li>
+      <li><span class="video-num">4.4</span><a href="https://www.youtube.com/watch?v=vUSU8VUW0_8" target="_blank">Química: Calor específico y capacidad calorífica</a></li>
+      <li><span class="video-num">4.5</span><a href="https://www.youtube.com/watch?v=poTE1tmsfJ8" target="_blank">Calorimetría: calor cedido y calor ganado</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ==================== PROPÓSITO 5 ==================== -->
+<section class="section" id="p5">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-info">
+      <h2>Trabajo Mecánico y Termodinámica</h2>
+      <div class="objetivo">Analiza el vínculo entre trabajo mecánico y calor, para comprender el concepto de termodinámica.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🔧</div>
+      <h4>Trabajo Mecánico</h4>
+      <p>Es la transferencia de energía cuando una fuerza actúa sobre un objeto y lo desplaza. Se calcula como W = F × d (fuerza por distancia). Se mide en Joules.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">⚡</div>
+      <h4>Potencia</h4>
+      <p>Es la rapidez con que se realiza trabajo. P = W/t (trabajo entre tiempo). Se mide en Watts (W). Un motor más potente hace el mismo trabajo en menos tiempo.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌡️</div>
+      <h4>Termodinámica</h4>
+      <p>Ciencia que estudia las relaciones entre el calor y el trabajo mecánico. Sus leyes describen cómo fluye la energía y los límites de los procesos térmicos.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔢</div>
+      <h4>Principio Cero de la Termodinámica</h4>
+      <p>Si dos sistemas están en equilibrio térmico con un tercero, entonces están en equilibrio entre sí. Este principio es la base de la medición de temperatura.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔄</div>
+      <h4>Vínculo entre Trabajo y Termodinámica</h4>
+      <p>El calor y el trabajo son formas equivalentes de transferir energía. Una máquina térmica convierte calor en trabajo mecánico (como en un motor de automóvil).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📊</div>
+      <h4>Conversiones de Unidades de Energía</h4>
+      <p>1 cal = 4.18 J · 1 kWh = 3,600,000 J · 1 BTU = 1,055 J. Conocer las equivalencias es clave para resolver problemas de física y química correctamente.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Videos de Apoyo — Propósito 5</h3>
+    <p>Recursos para comprender el trabajo mecánico, la potencia y la termodinámica:</p>
+    <ul class="video-list">
+      <li><span class="video-num">5.1</span><a href="https://www.youtube.com/watch?v=wMZuBmO9qH0" target="_blank">CNEyT II. Trabajo Mecánico y Concepto de Termodinámica</a></li>
+      <li><span class="video-num">5.2</span><a href="https://www.youtube.com/watch?v=tB5-NPxqueQ" target="_blank">Potencia, trabajo y energía – Khan Academy</a></li>
+      <li><span class="video-num">5.3</span><a href="https://www.youtube.com/watch?v=RUDPDjzWKao" target="_blank">Entiende el concepto de termodinámica</a></li>
+      <li><span class="video-num">5.4</span><a href="https://www.youtube.com/watch?v=EiXGmR59qCg" target="_blank">Trabajo mecánico y sus aplicaciones</a></li>
+      <li><span class="video-num">5.5</span><a href="https://www.youtube.com/watch?v=_ghFNoGkeWo" target="_blank">CNEyT II. El vínculo entre el trabajo mecánico y la termodinámica</a></li>
+      <li><span class="video-num">5.6</span><a href="https://www.youtube.com/watch?v=fiaXjOkmuRg" target="_blank">Conversiones de unidades de energía: Equivalencias físicas</a></li>
+      <li><span class="video-num">5.7</span><a href="https://www.youtube.com/watch?v=Aj-28ej6QKw" target="_blank">CNEyT. Principio Cero de Termodinámica</a></li>
+      <li><span class="video-num">5.8</span><a href="https://www.youtube.com/watch?v=cQVheWILkfA" target="_blank">Ley cero de la termodinámica</a></li>
+      <li><span class="video-num">5.9</span><a href="https://www.youtube.com/watch?v=q4BvqPRGfE4" target="_blank">Ley 0 de la Termodinámica – Experimento demostrativo</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Ciencias Naturales y Tecnología II</strong> · Proyecto Semana 2 · Abril 2026</p>
+  <p style="margin-top:8px;">Todos los videos pertenecen a sus respectivos creadores en YouTube. Usados con fines educativos.</p>
+</footer>
+
+</body>
+</html>
